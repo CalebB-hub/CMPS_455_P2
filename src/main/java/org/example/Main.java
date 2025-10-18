@@ -1,17 +1,55 @@
+import java.util.Random;
+import java.util.concurrent.*;
+
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        int domainAmount = (int) (Math.random()*(7-3) +3);
+        int fileAmount = (int) (Math.random()*(7-3) + 3);
+        int [] [] array = new int [domainAmount] [fileAmount+domainAmount];
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+
+        // also make the threads at the same time but immediately hits a barrier
+        //rows domains and are int i while j is files & domainSwitches
+        //nothing = 0, read = 1, write = 2, RW = 3,
+        //N/A = 4, DoNothing = 5, Switch = 6
+        for (int i = 0; i < domainAmount; i++){
+            for (int j = 0; j < fileAmount + domainAmount; j++){
+                if (j <fileAmount){
+                    array [i] [j] = (int) (Math.random()*4);
+                }
+                else if (j == i+fileAmount){
+                    array[i] [j] = 4;
+                }
+                else{
+                    array[i] [j] = (int) (Math.random()*2 +5);
+
+                }
+            }
+            testThread test = new testThread(i);
+            test.start();
         }
+    }
+
+
+
+    public class testThread extends Thread{
+        int Name;
+
+        public void testThread(int i){
+            this.Name =  i;
+
+        }
+
+
+
+        public void run(){
+            System.out.println("test");
+        }
+    }
+    public void fillMatrix( int [] [] array){
+
     }
 }
